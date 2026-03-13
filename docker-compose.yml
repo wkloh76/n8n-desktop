@@ -1,0 +1,18 @@
+services:
+  n8n-desktop-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./:/workspace
+      - /workspace/node_modules
+      - ./dist:/workspace/dist
+    environment:
+      - ELECTRON_CACHE=/root/.cache/electron
+      - ELECTRON_BUILDER_CACHE=/root/.cache/electron-builder
+      # 🔥 关键修复：在环境变量中设置 NODE_OPTIONS
+      # 这样可以确保 electron-builder 的子进程也能继承这个设置
+      - NODE_OPTIONS=--max-old-space-size=4096
+    # 🔥 关键修复：强制 Docker 分配 6GB 内存给该容器
+    mem_limit: 6g
+    command: tail -f /dev/null # 保持容器运行以便手动执行构建

@@ -1,0 +1,56 @@
+{
+  "name": "n8n-desktop",
+  "version": "1.0.1",
+  "description": "Standalone n8n Desktop Application",
+  "author": {
+    "name": "wkloh76",
+    "email": "wahkiang@gmail.com"
+  },
+  "homepage": "https://github.com/wkloh76",
+  "main": "main.js",
+  "type": "module",
+  "files": [
+    "index.html",
+    "main.js",
+    "preload.cjs",
+    "src/**/*",
+    "public/**/*",
+    "assets/**/*",
+    "node_modules/**/*",
+    "package.json"
+  ],
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "package:win:x64": "find node_modules -name binding.gyp | grep sentry | xargs -I {} mv {} {}.bak || true && npm_config_platform=win32 npm_config_arch=x64 CC=x86_64-w64-mingw32-gcc-posix CXX=x86_64-w64-mingw32-g++-posix AR=x86_64-w64-mingw32-ar NM=x86_64-w64-mingw32-nm pnpm rebuild sqlite3 && find node_modules -name binding.gyp.bak -exec sh -c 'mv \"$1\" \"${1%.bak}\"' _ {} \\; && electron-packager . \"n8n-Desktop\" --platform=win32 --arch=x64 --out=dist --overwrite --asar.unpackDir=\"node_modules\" --icon=assets/n8n.ico --ignore=\"^/dist($|[\\\\/])\"",
+    "package:linux:x64": "pnpm rebuild sqlite3 && electron-packager . \"n8n-Desktop\" --platform=linux --arch=x64 --out=dist --overwrite --asar.unpackDir=\"node_modules\" --ignore=\"^/dist($|[\\\\/])\" && echo \"\n\nBUILD COMPLETE. \nIMPORTANT: Run 'pnpm run fix-sandbox:linux' to fix permissions before running the app.\n\n\"",
+    "package:mac:x64": "pnpm rebuild sqlite3 && electron-packager . \"n8n-Desktop\" --platform=darwin --arch=x64 --out=dist --overwrite --asar.unpackDir=\"node_modules\" --ignore=\"^/dist($|[\\\\/])\"",
+    "fix-sandbox:linux": "sudo chown root dist/n8n-Desktop-linux-x64/chrome-sandbox && sudo chmod 4755 dist/n8n-Desktop-linux-x64/chrome-sandbox"
+  },
+  "dependencies": {
+    "n8n": "2.11.2",
+    "sqlite3": "6.0.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "19.0.5",
+    "@electron/rebuild": "4.0.3",
+    "electron": "41.0.1",
+    "node-gyp": "12.2.0",
+    "smart-buffer": "4.2.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "@scarf/scarf",
+      "@sentry-internal/node-native-stacktrace",
+      "cpu-features",
+      "electron",
+      "electron-winstaller",
+      "isolated-vm",
+      "msgpackr-extract",
+      "oracledb",
+      "protobufjs",
+      "sqlite3",
+      "ssh2"
+    ]
+  }
+}

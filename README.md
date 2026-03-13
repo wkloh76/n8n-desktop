@@ -7,8 +7,9 @@
 
 <p align="center">
   <!-- Core Info Badges -->
-  <img src="https://img.shields.io/badge/Version-1.0.0-blue" alt="Version">
-  <img src="https://img.shields.io/badge/n8n%20Core-2.7.4-orange" alt="n8n Core">
+  <img src="https://img.shields.io/badge/Version-1.0.1-blue" alt="Version">
+  <img src="https://img.shields.io/badge/n8n%20Core-2.11.2-orange" alt="n8n Core">
+  <img src="https://img.shields.io/badge/Electron-41.0.1-orange" alt="Electron">
   <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
   <br>
   <!-- Platform Support Badges -->
@@ -57,7 +58,22 @@ n8n is a powerful workflow automation tool, but setting it up locally can be a b
   <img src="https://img.shields.io/badge/Status-Coming%20Soon-lightgrey" alt="Coming Soon">
 </p>
 
-Support for macOS is currently under development and will be available in future releases.
+Support for macOS is currently under development and will be available in future releases. The bash script has been written but has not yet been tested.
+
+---
+
+## How to bild
+
+```
+  # Build the n8n-desktop for ubuntu
+  bash build.sh && bash buildlinux.sh
+
+  # Build the n8n-desktop for ubuntu
+  bash build.sh && bash buildwin.sh
+
+  # Build the n8n-desktop for Mac OS in x64 architecture and not yet to test
+  bash build.sh && bash buildmac.sh
+```
 
 ---
 
